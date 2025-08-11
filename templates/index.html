@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+    <meta charset="utf-8">
+    <title>今日１日を後悔なく過ごすために</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c&display=swap" rel="stylesheet">
+
+    </head>
+    <body>
+        <h1>自分との約束を守ろう<br>ToDoリスト</h1>
+   <div class="do">
+    <h2>やること</h2>
+    <input type="text" id="doInput" placeholder="今日のタスクを入力">
+    <button class="addButton">追加</button>
+    <ul id="taskList">
+         {% for task in tasks %}
+        <li>
+            {{ task }}
+            <button class="deleteButton">❌</button>
+        </li>
+        {% endfor %}
+    </ul>
+   </div>
+   <div class="not-do">
+    <h2>やらないこと</h1>
+    <input type="text" id="not-doInput" placeholder="絶対にしないことを入力">
+    <button class="addButton">追加</button>
+    <ul id="not-taskList">
+         {% for t in tasks_not %}
+        <li>
+          {{ t }}
+          <button class="deleteButton">❌</button>
+        </li>
+      {% endfor %}
+    </ul> 
+        
+   </div>
+     <script src="{{ url_for('static', filename='script.js') }}"></script>
+   
+    </body>
+</html>

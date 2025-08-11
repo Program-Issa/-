@@ -1,0 +1,116 @@
+body {
+    align-items: center;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    height:100vh;
+    margin:0;
+}
+
+
+
+h1 {
+  text-align: center;
+  color: red;
+  padding-right: 120px;
+  margin-top:80px;
+}
+.do, .not-do {
+  width: 300px;
+  margin: 0 20px;
+}
+
+.do {
+  padding-bottom: 80px;
+}
+.addButton {
+  margin-top: 10px;
+}
+
+ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+
+/* ============================
+   タブレット向け（iPad 縦含む）
+   例：幅 1024px 以下
+   ============================ */
+@media (max-width: 1024px) {
+  body {
+    justify-content: flex-start;     /* 画面上部から始める */
+    height: auto;                    /* 固定高さを解除 */
+    min-height: 100vh;
+    padding: 24px 20px;
+    gap: 32px;                       /* 縦間隔 */
+  }
+
+  h1 {
+    padding-right: 0;                /* 右ズレを解消 */
+    font-size: 1.8rem;
+    text-align: center;
+  }
+
+  .do, .not-do {
+    width: 90%;                      /* 画面幅に合わせる */
+    max-width: 520px;
+    margin: 0 auto;                  /* 中央寄せ */
+  }
+
+  .do { padding-bottom: 48px; }
+
+  /* 入力とボタンを押しやすく */
+  input[type="text"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    font-size: 16px;                 /* iOSで拡大されない基準 */
+    margin-bottom: 10px;
+  }
+
+  .addButton, .deleteButton {
+    padding: 10px 14px;
+    font-size: 16px;
+  }
+
+  ul { margin-top: 10px; }
+  ul li { margin: 8px 0; }
+}
+
+/* ============================
+   スマホ向け
+   例：幅 600px 以下
+   ============================ */
+@media (max-width: 600px) {
+  body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* 縦方向の中央寄せ */
+    align-items: center;     /* 横方向の中央寄せ */
+    min-height: 100vh;       /* 全画面高さ確保 */
+    padding: 20px 14px;
+    gap: 24px;
+  }
+
+  h1 {
+    font-size: 2.0rem;
+    text-align: center;
+  }
+
+  .do, .not-do {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .addButton, .deleteButton {
+    width: 100%;
+  }
+
+  ul li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+}
