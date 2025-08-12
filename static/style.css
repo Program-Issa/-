@@ -32,85 +32,105 @@ ul {
   padding: 0;
 }
 
-
-/* ============================
-   タブレット向け（iPad 縦含む）
-   例：幅 1024px 以下
-   ============================ */
-@media (max-width: 1024px) {
+/* ---------- Tablet（横幅～1024px）---------- */
+/* タブレットサイズ用 */
+@media (min-width: 601px) and (max-width: 1024px) {
   body {
-    justify-content: flex-start;     /* 画面上部から始める */
-    height: auto;                    /* 固定高さを解除 */
-    min-height: 100vh;
-    padding: 24px 20px;
-    gap: 32px;                       /* 縦間隔 */
-  }
-
-  h1 {
-    padding-right: 0;                /* 右ズレを解消 */
-    font-size: 1.8rem;
-    text-align: center;
-  }
-
-  .do, .not-do {
-    width: 90%;                      /* 画面幅に合わせる */
-    max-width: 520px;
-    margin: 0 auto;                  /* 中央寄せ */
-  }
-
-  .do { padding-bottom: 48px; }
-
-  /* 入力とボタンを押しやすく */
-  input[type="text"] {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 12px 14px;
-    font-size: 16px;                 /* iOSで拡大されない基準 */
-    margin-bottom: 10px;
-  }
-
-  .addButton, .deleteButton {
-    padding: 10px 14px;
-    font-size: 16px;
-  }
-
-  ul { margin-top: 10px; }
-  ul li { margin: 8px 0; }
-}
-
-/* ============================
-   スマホ向け
-   例：幅 600px 以下
-   ============================ */
-@media (max-width: 600px) {
-  body {
+    height: 100svh;
+    align-items: center;
     display: flex;
     flex-direction: column;
-    justify-content: center; /* 縦方向の中央寄せ */
-    align-items: center;     /* 横方向の中央寄せ */
-    min-height: 100vh;       /* 全画面高さ確保 */
-    padding: 20px 14px;
-    gap: 24px;
+    justify-content: center;
+    margin: 0;
   }
 
+  /* タイトルは中央寄せ、余白を少し調整 */
   h1 {
-    font-size: 2.0rem;
+    padding-right: 0;
+    margin-top: 56px;
     text-align: center;
+    /* タブレットでは少し大きめに */
+    font-size: 2rem;
   }
 
+  /* 全体を中央寄せ */
   .do, .not-do {
-    width: 100%;
-    max-width: 420px;
-  }
-
-  .addButton, .deleteButton {
-    width: 100%;
-  }
-
-  ul li {
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
     align-items: center;
-    gap: 12px;
+  }
+
+  .do h2, .not-do h2 {
+    text-align: center;
+    margin: 0 0 12px;
+  }
+
+  /* 入力欄とボタンを横並びに */
+  .do form, .not-do form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .do input[type="text"],
+  .not-do input[type="text"] {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .addButton {
+    margin-top: 8px;
+  }
+}
+
+/* ---------- Smartphone（横幅～600px）---------- */
+@media (max-width: 600px) {
+  body {
+   height: 100svh;
+    align-items: center;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    margin:0;
+  }
+
+  /* スマホではタイトルを少しだけ小さく＆余白も少し詰める */
+  h1 {
+    padding-right: 0;
+    margin-top: 48px;
+    text-align: center;
+    /* 必要ならフォントサイズも調整
+       font-size: 1.6rem;
+    */
+  }
+
+  /* スマホでは“画面いっぱい”を意識して幅を広げる */
+  .do, .not-do {
+   display: flex;
+  flex-direction: column;
+  align-items: center;
+  }
+
+  .do h2, .not-do h2 {
+  text-align: center;
+  margin: 0 0 12px;
+}
+
+/* 入力欄とボタンを横並びに */
+.do form, .not-do form {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* 入力欄とボタンの間隔 */
+}
+
+  .do input[type="text"],
+.not-do input[type="text"] {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+  /* ボタンの間隔を少しだけ詰める（任意） */
+  .addButton {
+    margin-top: 8px;
   }
 }
