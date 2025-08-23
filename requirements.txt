@@ -1,2 +1,5 @@
 Flask
 gunicorn
+source .venv/bin/activate
+python -m pip install gunicorn
+python -m pip freeze > requirements.txt
